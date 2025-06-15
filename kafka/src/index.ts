@@ -18,9 +18,8 @@ const server = createServer((socket) => {
     // args = ["topic.v1", "message"]
 
     switch (cmd) {
-      case "PUBLISH":
+      case "PUBLISH": {
         const [topic, msg] = args;
-        console.log(topic, msg);
 
         if (!topics.has(topic)) {
           topics.set(topic, []);
@@ -29,14 +28,18 @@ const server = createServer((socket) => {
         topics.get(topic)?.push(msg);
 
         break;
+      }
 
-      case "SUBSCRIBE":
-        console.log(cmd);
+      case "SUBSCRIBE": {
         break;
+      }
 
-      case "ACK":
-        console.log(cmd);
+      case "ACK": {
+        const [topic, offset] = args as [string, string];
+
+        topics.get(topic)?.splice(parseInt(offset), 1);
         break;
+      }
     }
 
     console.log({ cmd, args, topics });

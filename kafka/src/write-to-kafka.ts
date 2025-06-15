@@ -1,6 +1,6 @@
 import { connect } from "net";
 
-const command = {
+const COMMAND = {
   PUBLISH: "PUBLISH",
   SUBSCRIBE: "SUBSCRIBE",
   ACK: "ACK",
@@ -8,7 +8,9 @@ const command = {
 
 function writeToKafka() {
   const client = connect(9092, "localhost", () => {
-    client.write(`${command.PUBLISH} topic.v1 message2`);
+    // client.write(`${COMMAND.PUBLISH} topic.v1 message-3`);
+
+    client.write(`${COMMAND.ACK} topic.v1 1`);
   });
 }
 
