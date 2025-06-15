@@ -19,7 +19,7 @@ const server = createServer((socket) => {
       case "PUBLISH":
         const [topic, msg] = args as [AVAILABLE_TOPICS, string];
 
-        fs.appendFileSync(`./logs/${topic}.txt`, `${msg} \n`);
+        fs.appendFileSync(`kafka/logs/${topic}.txt`, `${msg} \n`);
 
         break;
 
