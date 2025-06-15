@@ -1,4 +1,4 @@
-import { connect } from "net";
+import { connect } from "node:net";
 
 const COMMAND = {
   PUBLISH: "PUBLISH",
@@ -6,11 +6,18 @@ const COMMAND = {
   ACK: "ACK",
 };
 
+const AVAILABLE_TOPICS = {
+  "users.v1": "users.v1",
+  "orders.v1": "orders.v1",
+};
+
 function writeToKafka() {
   const client = connect(9092, "localhost", () => {
-    // client.write(`${COMMAND.PUBLISH} topic.v1 message-3`);
+    client.write(
+      `${COMMAND.PUBLISH} ${AVAILABLE_TOPICS["users.v1"]} message-3`
+    );
 
-    client.write(`${COMMAND.ACK} topic.v1 1`);
+    // client.write(`${COMMAND.ACK} topic.v1 1`);
   });
 }
 

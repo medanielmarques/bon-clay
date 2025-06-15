@@ -1,10 +1,8 @@
-import { createServer } from "net";
+import { createServer } from "node:net";
+import fs from "node:fs";
 
 type Command = "PUBLISH" | "SUBSCRIBE" | "ACK";
-type Topic = string;
-type Message = string;
-
-const topics = new Map<Topic, Message[]>();
+type AVAILABLE_TOPICS = "users.v1" | "orders.v1";
 
 const server = createServer((socket) => {
   socket.setEncoding("utf-8");
@@ -18,31 +16,22 @@ const server = createServer((socket) => {
     // args = ["topic.v1", "message"]
 
     switch (cmd) {
-      case "PUBLISH": {
-        const [topic, msg] = args;
+      case "PUBLISH":
+        const [topic, msg] = args as [AVAILABLE_TOPICS, string];
 
-        if (!topics.has(topic)) {
-          topics.set(topic, []);
-        }
-
-        topics.get(topic)?.push(msg);
+        fs.appendFileSync(`./logs/${topic}.txt`, `${msg} \n`);
 
         break;
-      }
 
-      case "SUBSCRIBE": {
+      case "SUBSCRIBE":
+        console.log(cmd);
         break;
-      }
 
-      case "ACK": {
-        const [topic, offset] = args as [string, string];
-
-        topics.get(topic)?.splice(parseInt(offset), 1);
+      case "ACK":
         break;
-      }
     }
 
-    console.log({ cmd, args, topics });
+    console.log({ cmd, args });
   });
 });
 
