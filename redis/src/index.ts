@@ -8,7 +8,7 @@ const server = createServer((socket) => {
   socket.write("+Welcome to miniRedis\r\n");
 
   socket.on("data", (data) => {
-    const parts = data.trim().split(/\s+/);
+    const parts = data.toString().trim().split(/\s+/);
     const command = parts[0]?.toUpperCase();
     const key = parts[1];
     const value = parts[2];
