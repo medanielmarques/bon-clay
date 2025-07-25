@@ -1,14 +1,10 @@
 {
-  "name": "root",
+  "name": "bon-clay",
   "version": "1.0.0",
   "scripts": {
-    "redis": "node --watch --no-warnings --experimental-strip-types --experimental-transform-types redis/src/index.ts",
-    "write:to:redis": "node --no-warnings --experimental-strip-types --experimental-transform-types redis/src/write-to-redis.ts",
-    "kafka": "node --watch --no-warnings --experimental-strip-types --experimental-transform-types kafka/src/index.ts",
-    "write:to:kafka": "node --no-warnings --experimental-strip-types --experimental-transform-types kafka/src/write-to-kafka.ts"
-  },
-  "packageManager": "pnpm@10.12.1",
-  "devDependencies": {
-    "@types/node": "^24.0.1"
+    "redis": "bun run redis/src/index.ts",
+    "write:to:redis": "bun run redis/src/write-to-redis.ts",
+    "kafka": "bun run kafka/src/index.ts",
+    "write:to:kafka": "bun run kafka/src/write-to-kafka.ts"
   }
 }

@@ -13,6 +13,8 @@ const server = createServer((socket) => {
     const key = parts[1];
     const value = parts[2];
 
+    console.log(store);
+
     switch (command) {
       case "PING":
         socket.write("+PONG\r\n");
